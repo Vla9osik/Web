@@ -2,7 +2,7 @@ import sqlite3 from 'sqlite3';
 import type StudentInterface from '@/types/StudentInterface';
 
 export const deleteStudentDb = async (id: number): Promise<void> => {
-  const db = new sqlite3.Database(process.env.DB ?? './db/vki-web.db');
+  const db = new sqlite3.Database(process.env.DB ?? 'g:/db/vki-web.db');
 
   return new Promise<void>((resolve, reject) => {
     const sql = 'DELETE FROM student WHERE id = ?';
@@ -22,7 +22,7 @@ export const deleteStudentDb = async (id: number): Promise<void> => {
 };
 
 export const getStudentsDb = async (): Promise<any[]> => {
-  const db = new sqlite3.Database(process.env.DB ?? './db/vki-web.db');
+  const db = new sqlite3.Database(process.env.DB ?? 'g:/db/vki-web.db');
   return new Promise((resolve, reject) => {
     db.all('SELECT * FROM student', [], (err, rows) => {
       if (err) {
@@ -35,7 +35,7 @@ export const getStudentsDb = async (): Promise<any[]> => {
 };
 
 export const addStudentDb = async (student: Omit<StudentInterface, 'id'>): Promise<number> => {
-  const db = new sqlite3.Database(process.env.DB ?? './db/vki-web.db');
+  const db = new sqlite3.Database(process.env.DB ?? 'g:/db/vki-web.db');
 
   return new Promise((resolve, reject) => {
     const { last_name, first_name, middle_name, groupId } = student;

@@ -32,6 +32,6 @@ export const deleteStudentApi = async (id: number): Promise<void> => {
   }
   catch (err) {
     console.log('>>> deleteStudentApi', err);
-    throw err; // или можно просто return; если не хочешь пробрасывать ошибку
+    throw err;
   }
 };
